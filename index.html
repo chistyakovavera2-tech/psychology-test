@@ -1,0 +1,1737 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Psychology Vocabulary Test</title>
+
+<style>
+  :root {
+    --blue: #174b73;
+    --dark: #203b50;
+    --light: #edf6fc;
+    --border: #abc5d8;
+    --green: #176b45;
+    --green-bg: #e8f7ed;
+    --red: #a62a2a;
+    --red-bg: #fff0ef;
+    --orange: #a66b0e;
+    --white: #ffffff;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: 24px;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: Arial, Verdana, sans-serif;
+    font-size: 1rem;
+    line-height: 1.45;
+    color: var(--dark);
+    background: #dceaf4;
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+
+  .page {
+    max-width: 1200px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: var(--white);
+    box-shadow: 0 0 22px rgba(23, 75, 115, 0.12);
+  }
+
+  header {
+    padding: 28px;
+    color: white;
+    background: var(--blue);
+  }
+
+  header p {
+    margin: 10px 0 0;
+  }
+
+  main {
+    padding: 28px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.2;
+  }
+
+  h2 {
+    margin: 0 0 14px;
+    color: var(--blue);
+    font-size: 1.3rem;
+  }
+
+  h3 {
+    margin: 0 0 12px;
+    color: var(--blue);
+    font-size: 1.1rem;
+  }
+
+  p,
+  li,
+  label,
+  input,
+  button,
+  .progress,
+  .feedback,
+  .result,
+  .word-bank {
+    font-size: 1rem;
+  }
+
+  .instructions,
+  .case-text,
+  .word-bank {
+    margin: 20px 0;
+    padding: 18px;
+    border-left: 7px solid var(--blue);
+    border-radius: 8px;
+    background: var(--light);
+  }
+
+  .instructions p:last-child,
+  .case-text p:last-child,
+  .word-bank p:last-child {
+    margin-bottom: 0;
+  }
+
+  .student-block {
+    margin: 25px 0;
+    padding: 20px;
+    border: 3px solid var(--blue);
+    border-radius: 12px;
+    background: #f8fcff;
+  }
+
+  .student-block label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #819eaf;
+    border-radius: 8px;
+    color: var(--dark);
+    background: white;
+  }
+
+  .student-block input {
+    max-width: 750px;
+  }
+
+  .progress {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    margin: 18px 0;
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    background: #f5faff;
+    font-weight: bold;
+    box-shadow: 0 3px 8px rgba(23, 75, 115, 0.08);
+  }
+
+  .part {
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 4px solid #dcebf5;
+  }
+
+  fieldset {
+    min-width: 0;
+    margin: 18px 0;
+    padding: 18px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: white;
+  }
+
+  fieldset.missing,
+  .student-block.missing {
+    border-color: var(--orange);
+    background: #fffaf0;
+  }
+
+  fieldset.correct {
+    border-color: var(--green);
+    background: #f8fdf9;
+  }
+
+  fieldset.incorrect {
+    border-color: var(--red);
+    background: #fffafa;
+  }
+
+  legend {
+    max-width: 100%;
+    padding: 0 8px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+  }
+
+  .option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 9px 0;
+    padding: 12px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .option:hover {
+    background: #f0f7fc;
+  }
+
+  .option input {
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    margin: 5px 0 0;
+    accent-color: var(--blue);
+    cursor: pointer;
+  }
+
+  .option span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .option.answer-correct {
+    border-color: var(--green);
+    background: var(--green-bg);
+  }
+
+  .option.answer-wrong {
+    border-color: var(--red);
+    background: var(--red-bg);
+  }
+
+  .sentence {
+    margin: 0 0 14px;
+  }
+
+  .answer-label {
+    display: block;
+    margin: 10px 0;
+    font-weight: bold;
+  }
+
+  .gap-input {
+    max-width: 800px;
+  }
+
+  .word-bank ul {
+    columns: 2;
+    padding-left: 1.3em;
+  }
+
+  .feedback {
+    display: none;
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 8px;
+  }
+
+  .feedback.visible {
+    display: block;
+  }
+
+  .feedback.good {
+    color: #105536;
+    background: var(--green-bg);
+  }
+
+  .feedback.bad {
+    color: #842424;
+    background: var(--red-bg);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 28px 0;
+  }
+
+  button {
+    min-height: 58px;
+    padding: 12px 20px;
+    border: 2px solid var(--blue);
+    border-radius: 9px;
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  input:focus-visible {
+    outline: 4px solid #e4a83e;
+    outline-offset: 3px;
+  }
+
+  .primary {
+    color: white;
+    background: var(--blue);
+  }
+
+  .primary:hover {
+    background: #103957;
+  }
+
+  .secondary {
+    color: var(--blue);
+    background: white;
+  }
+
+  .secondary:hover {
+    background: var(--light);
+  }
+
+  .message {
+    min-height: 1.5em;
+    color: #875000;
+    font-weight: bold;
+  }
+
+  .result {
+    display: none;
+    margin: 25px 0;
+    padding: 22px;
+    border: 3px solid var(--blue);
+    border-radius: 12px;
+    background: var(--light);
+  }
+
+  .result.visible {
+    display: block;
+  }
+
+  footer {
+    padding: 20px 28px 30px;
+    border-top: 2px solid #dcebf5;
+  }
+
+  @media (max-width: 650px) {
+    header,
+    main,
+    footer {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    h1 {
+      font-size: 1.3rem;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+    }
+
+    fieldset {
+      padding: 12px;
+    }
+
+    .word-bank ul {
+      columns: 1;
+    }
+
+    .actions button {
+      width: 100%;
+    }
+  }
+
+  @media print {
+    body {
+      background: white;
+    }
+
+    .page {
+      box-shadow: none;
+    }
+
+    .progress,
+    .actions,
+    .message {
+      display: none;
+    }
+
+    fieldset {
+      break-inside: avoid;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+  <header>
+    <h1>Psychology Vocabulary and Communication Test</h1>
+    <p>Контрольная работа для студентов-психологов</p>
+  </header>
+
+  <main>
+
+    <div class="instructions">
+      <p><strong>Инструкция</strong></p>
+
+      <ul>
+        <li>Сначала укажите имя и фамилию.</li>
+        <li>В контрольной работе 38 заданий.</li>
+        <li>В заданиях 1–30 выберите один правильный ответ.</li>
+        <li>
+          В заданиях 31–38 впишите словосочетания
+          из предложенного списка.
+        </li>
+        <li>Каждый правильный ответ — 1 балл.</li>
+        <li>Максимальный результат — 38 баллов.</li>
+        <li>Рекомендуемое время выполнения — 45–55 минут.</li>
+      </ul>
+
+      <p>
+        После выполнения всех заданий нажмите
+        <strong>«Проверить работу»</strong>.
+      </p>
+    </div>
+
+    <form id="test-form" novalidate>
+
+      <!-- ПЕРВЫЙ ВОПРОС: ИМЯ СТУДЕНТА -->
+
+      <div class="student-block" id="student-block">
+        <label for="student-name">
+          Укажите имя и фамилию студента:
+        </label>
+
+        <input
+          id="student-name"
+          type="text"
+          autocomplete="name"
+          placeholder="Имя и фамилия"
+          required
+        >
+
+        <p>Имя будет показано вместе с результатом.</p>
+      </div>
+
+      <div
+        id="progress"
+        class="progress"
+        role="status"
+        aria-live="polite"
+      >
+        Выполнено: 0 из 38
+      </div>
+
+      <div id="test-content"></div>
+
+      <div id="message" class="message" aria-live="polite"></div>
+
+      <div class="actions">
+        <button type="submit" class="primary" id="check-button">
+          Проверить работу
+        </button>
+
+        <button type="button" class="secondary" id="reset-button">
+          Начать заново
+        </button>
+
+        <button type="button" class="secondary" id="print-button">
+          Печать
+        </button>
+      </div>
+
+    </form>
+
+    <!-- РЕЗУЛЬТАТ В КОНЦЕ РАБОТЫ -->
+
+    <section
+      id="result"
+      class="result"
+      aria-live="polite"
+      tabindex="-1"
+    ></section>
+
+    <div class="instructions">
+      <p><strong>Рекомендуемая шкала оценивания</strong></p>
+
+      <ul>
+        <li>34–38 баллов — «отлично»;</li>
+        <li>28–33 балла — «хорошо»;</li>
+        <li>23–27 баллов — «удовлетворительно»;</li>
+        <li>0–22 балла — «неудовлетворительно».</li>
+      </ul>
+
+      <p>
+        Преподаватель может изменить шкалу в соответствии
+        с требованиями образовательной программы.
+      </p>
+    </div>
+
+  </main>
+
+  <footer>
+    Тест работает локально в браузере. Имя и ответы никуда
+    не отправляются. Для сохранения результата используйте печать
+    или сделайте снимок экрана.
+  </footer>
+
+</div>
+
+<script>
+"use strict";
+
+/* ===================================================
+   ЗАДАНИЯ 1–30: ВЫБОР ОДНОГО ОТВЕТА
+
+   correct — текст правильного ответа.
+   Порядок вариантов перемешивается при запуске.
+   =================================================== */
+
+const sections = [
+  {
+    title: "Part 1. Professional vocabulary",
+    description:
+      "Choose the correct meaning of each word or expression.",
+
+    questions: [
+      {
+        question:
+          "1. What does «developmental psychology» study?",
+        options: [
+          "Human development throughout the life span.",
+          "Only the management of large companies.",
+          "Only physical illnesses in adults.",
+          "The history of foreign languages."
+        ],
+        correct:
+          "Human development throughout the life span.",
+        explanation:
+          "Developmental psychology studies human development at different stages of life."
+      },
+
+      {
+        question:
+          "2. What are «environmental influences»?",
+        options: [
+          "Only a person's biological characteristics.",
+          "Effects of the surrounding conditions and experiences.",
+          "Only changes in a person's age.",
+          "Rules for completing a questionnaire."
+        ],
+        correct:
+          "Effects of the surrounding conditions and experiences.",
+        explanation:
+          "Environmental influences are connected with the conditions and experiences around a person."
+      },
+
+      {
+        question:
+          "3. What does «social support» mean?",
+        options: [
+          "Help and care from other people.",
+          "A list of urgent tasks.",
+          "A test of intellectual skills.",
+          "A lack of communication."
+        ],
+        correct:
+          "Help and care from other people.",
+        explanation:
+          "Social support can come from friends, family, teachers or other people."
+      },
+
+      {
+        question:
+          "4. What is «a heavy workload»?",
+        options: [
+          "A small number of simple tasks.",
+          "A large amount of work to do.",
+          "A friendly conversation at work.",
+          "A regular break during the day."
+        ],
+        correct:
+          "A large amount of work to do.",
+        explanation:
+          "A heavy workload means that a person has a lot of work."
+      },
+
+      {
+        question:
+          "5. What does «job satisfaction» describe?",
+        options: [
+          "How satisfied a person is with their job.",
+          "How many friends a student has.",
+          "How quickly a child learns to read.",
+          "How long a person sleeps."
+        ],
+        correct:
+          "How satisfied a person is with their job.",
+        explanation:
+          "Job satisfaction refers to how satisfied a person feels about their work."
+      },
+
+      {
+        question:
+          "6. What is «psychological safety» in a group?",
+        options: [
+          "A situation in which nobody is allowed to ask questions.",
+          "A situation in which people feel able to share ideas and concerns.",
+          "A rule that only the leader can speak.",
+          "A method of measuring a person's age."
+        ],
+        correct:
+          "A situation in which people feel able to share ideas and concerns.",
+        explanation:
+          "Psychological safety includes feeling able to speak, ask questions and voice concerns."
+      }
+    ]
+  },
+
+  {
+    title: "Part 2. Word partnerships",
+    description:
+      "Choose the word or expression that completes each sentence.",
+
+    questions: [
+      {
+        question:
+          "7. A psychologist can _____ information before suggesting a plan.",
+        options: [
+          "collect",
+          "interrupt",
+          "admit",
+          "rest"
+        ],
+        correct: "collect",
+        explanation:
+          "The correct word partnership is «collect information»."
+      },
+
+      {
+        question:
+          "8. Friends and family can _____ support.",
+        options: [
+          "offer",
+          "prepare",
+          "complete",
+          "manage"
+        ],
+        correct: "offer",
+        explanation:
+          "The correct word partnership is «offer support»."
+      },
+
+      {
+        question:
+          "9. A student can ask _____ help when an assignment is difficult.",
+        options: [
+          "at",
+          "for",
+          "with",
+          "from"
+        ],
+        correct: "for",
+        explanation:
+          "The correct expression is «ask for help»."
+      },
+
+      {
+        question:
+          "10. When a workload is too heavy, an employee can discuss _____ with a manager.",
+        options: [
+          "priorities",
+          "infancy",
+          "a questionnaire",
+          "old age"
+        ],
+        correct: "priorities",
+        explanation:
+          "People can «discuss priorities» to decide what is most important."
+      },
+
+      {
+        question:
+          "11. During a busy working day, it may be useful to take short _____.",
+        options: [
+          "breaks",
+          "diagnoses",
+          "relationships",
+          "interviews"
+        ],
+        correct: "breaks",
+        explanation:
+          "The correct word partnership is «take short breaks»."
+      },
+
+      {
+        question:
+          "12. Team members should listen to each other without _____.",
+        options: [
+          "interrupting",
+          "collecting",
+          "adapting",
+          "aging"
+        ],
+        correct: "interrupting",
+        explanation:
+          "The correct expression is «listen without interrupting»."
+      }
+    ]
+  },
+
+  {
+    title: "Part 3. Vocabulary in context",
+    description:
+      "Choose the best answer for each situation.",
+
+    questions: [
+      {
+        question:
+          "13. A student is afraid of giving a wrong answer in class. The student has a _____.",
+        options: [
+          "fear of mistakes",
+          "heavy workload",
+          "team meeting",
+          "growth opportunity"
+        ],
+        correct: "fear of mistakes",
+        explanation:
+          "«Fear of mistakes» means being afraid of making mistakes."
+      },
+
+      {
+        question:
+          "14. Anna cannot focus on her homework. She has difficulty _____.",
+        options: [
+          "concentrating",
+          "offering",
+          "sharing",
+          "recognizing"
+        ],
+        correct: "concentrating",
+        explanation:
+          "«Have difficulty concentrating» means to find it difficult to focus."
+      },
+
+      {
+        question:
+          "15. Employees do not know which tasks are most important. They have _____.",
+        options: [
+          "unclear priorities",
+          "social relationships",
+          "a stable period",
+          "intellectual skills"
+        ],
+        correct: "unclear priorities",
+        explanation:
+          "If priorities are unclear, people do not know what should be done first."
+      },
+
+      {
+        question:
+          "16. Members of a team disagree and often argue with each other. This is a _____.",
+        options: [
+          "team conflict",
+          "midlife crisis",
+          "control group",
+          "regular break"
+        ],
+        correct: "team conflict",
+        explanation:
+          "A team conflict is a disagreement or problem between team members."
+      },
+
+      {
+        question:
+          "17. A student has little time to rest and feels tired. Which question is most useful to ask first?",
+        options: [
+          "What is your daily routine like?",
+          "Why are you always lazy?",
+          "Why do you never make mistakes?",
+          "What diagnosis do you already have?"
+        ],
+        correct: "What is your daily routine like?",
+        explanation:
+          "An open question about the daily routine helps collect information without judging the student."
+      },
+
+      {
+        question:
+          "18. A first-year student is learning to live with a different timetable. The student is adapting to _____.",
+        options: [
+          "a new daily routine",
+          "a personality test",
+          "a control group",
+          "a structured interview"
+        ],
+        correct: "a new daily routine",
+        explanation:
+          "A new daily routine is a new pattern of activities during the day."
+      }
+    ]
+  },
+
+  {
+    title: "Part 4. Reading: a university student",
+    description:
+      "Read the case and answer questions 19–24.",
+
+    passage: [
+      "Anna is a first-year university student. This week she has three assignment deadlines. She says that she feels tired and sometimes has difficulty concentrating in class.",
+      "Anna usually goes to bed late. She has not yet spoken to her teacher about the deadlines. Her friend is ready to listen, and a university psychologist is available for a meeting.",
+      "Anna wants to understand her situation and decide what to do first."
+    ],
+
+    questions: [
+      {
+        question:
+          "19. What do we know about Anna?",
+        options: [
+          "She is a first-year university student.",
+          "She is a university teacher.",
+          "She manages a large company.",
+          "She works as a school psychologist."
+        ],
+        correct:
+          "She is a first-year university student.",
+        explanation:
+          "The text says that Anna is a first-year university student."
+      },
+
+      {
+        question:
+          "20. What difficulty does Anna describe?",
+        options: [
+          "She cannot communicate in any language.",
+          "She sometimes has difficulty concentrating.",
+          "She has no assignments to complete.",
+          "She cannot find the university building."
+        ],
+        correct:
+          "She sometimes has difficulty concentrating.",
+        explanation:
+          "Anna says that she sometimes has difficulty concentrating in class."
+      },
+
+      {
+        question:
+          "21. Which possible factor is mentioned in the text?",
+        options: [
+          "Anna usually goes to bed late.",
+          "Anna works every night.",
+          "Anna has stopped attending university.",
+          "Anna has no friends."
+        ],
+        correct:
+          "Anna usually goes to bed late.",
+        explanation:
+          "Going to bed late may be relevant, but the text does not establish a cause."
+      },
+
+      {
+        question:
+          "22. Which resource is available to Anna?",
+        options: [
+          "A friend who is ready to listen.",
+          "A manager at Anna's workplace.",
+          "A teacher who has already changed all her deadlines.",
+          "A completed medical diagnosis."
+        ],
+        correct:
+          "A friend who is ready to listen.",
+        explanation:
+          "The text says that Anna's friend is ready to listen."
+      },
+
+      {
+        question:
+          "23. What do we NOT know from the text?",
+        options: [
+          "Whether Anna has three deadlines this week.",
+          "Whether Anna sometimes feels tired.",
+          "How long Anna has had difficulty concentrating.",
+          "Whether a university psychologist is available."
+        ],
+        correct:
+          "How long Anna has had difficulty concentrating.",
+        explanation:
+          "The text does not tell us how long the concentration difficulty has lasted."
+      },
+
+      {
+        question:
+          "24. What could be a reasonable first step for Anna?",
+        options: [
+          "Discuss priorities and deadlines with her teacher.",
+          "Assume that she has a specific diagnosis.",
+          "Stop speaking to her friend.",
+          "Ignore every assignment without asking for support."
+        ],
+        correct:
+          "Discuss priorities and deadlines with her teacher.",
+        explanation:
+          "Discussing priorities and deadlines is a possible first step based on the information available."
+      }
+    ]
+  },
+
+  {
+    title: "Part 5. Professional communication",
+    description:
+      "Choose the most appropriate response or question.",
+
+    questions: [
+      {
+        question:
+          "25. A person says: «I feel stressed at university.» What is an appropriate open question?",
+        options: [
+          "What is the most difficult part of your day?",
+          "Why are you a bad student?",
+          "You never work, do you?",
+          "Can I tell you your diagnosis now?"
+        ],
+        correct:
+          "What is the most difficult part of your day?",
+        explanation:
+          "An open, non-judgmental question invites the person to describe their experience."
+      },
+
+      {
+        question:
+          "26. A group member says: «I have an idea, but people often interrupt me.» What is the best response?",
+        options: [
+          "Let's make sure everyone has time to speak.",
+          "Your idea is probably not important.",
+          "We should not listen to other opinions.",
+          "You must never speak in a meeting."
+        ],
+        correct:
+          "Let's make sure everyone has time to speak.",
+        explanation:
+          "Giving everyone time to speak supports respectful communication."
+      },
+
+      {
+        question:
+          "27. A student says: «I do not know where to start.» Which response suggests a possible first step?",
+        options: [
+          "We could discuss your priorities together.",
+          "You should solve everything immediately and alone.",
+          "It is not important to understand the situation.",
+          "I know exactly what your diagnosis is."
+        ],
+        correct:
+          "We could discuss your priorities together.",
+        explanation:
+          "Discussing priorities is a possible first step rather than a premature diagnosis."
+      },
+
+      {
+        question:
+          "28. Which sentence checks that the psychologist has understood the person?",
+        options: [
+          "If I understand correctly, you are worried about the deadline.",
+          "I do not need to listen to your answer.",
+          "Your feelings are not important.",
+          "There is nothing I need to ask you."
+        ],
+        correct:
+          "If I understand correctly, you are worried about the deadline.",
+        explanation:
+          "«If I understand correctly …» can be used to check understanding."
+      },
+
+      {
+        question:
+          "29. A team disagrees about deadlines. Which suggestion could help?",
+        options: [
+          "Let's agree on a deadline together.",
+          "Let's interrupt each other more often.",
+          "Let's avoid explaining our responsibilities.",
+          "Let's make sure only one person can speak."
+        ],
+        correct:
+          "Let's agree on a deadline together.",
+        explanation:
+          "Agreeing on a deadline together can help the team clarify expectations."
+      },
+
+      {
+        question:
+          "30. A psychologist has only a little information about a person's difficulty. What is the most appropriate next step?",
+        options: [
+          "Ask more questions and listen without interrupting.",
+          "Give a definite diagnosis immediately.",
+          "Assume that the person is not telling the truth.",
+          "Share the person's private information with the group."
+        ],
+        correct:
+          "Ask more questions and listen without interrupting.",
+        explanation:
+          "The psychologist should gather more information and avoid premature conclusions."
+      }
+    ]
+  }
+];
+
+/* ===================================================
+   ЗАДАНИЯ 31–38: ВСТАВКА СЛОВОСОЧЕТАНИЙ
+   =================================================== */
+
+const wordBank = [
+  "identify difficulties",
+  "listen without interrupting",
+  "manage one’s workload",
+  "feel stressed",
+  "offer support",
+  "collect information",
+  "agree on rules",
+  "physical and emotional exhaustion"
+];
+
+const gapQuestions = [
+  {
+    number: 31,
+    before:
+      "Before giving any advice, a psychologist must first",
+    after:
+      "by asking open questions.",
+    answers: [
+      "identify difficulties"
+    ],
+    key:
+      "identify difficulties",
+    explanation:
+      "После must используется начальная форма глагола: must identify."
+  },
+
+  {
+    number: 32,
+    before:
+      "If a student has several deadlines at once, they often",
+    after:
+      "and find it hard to concentrate.",
+    answers: [
+      "feel stressed"
+    ],
+    key:
+      "feel stressed",
+    explanation:
+      "С местоимением they используется форма feel: they often feel stressed."
+  },
+
+  {
+    number: 33,
+    before:
+      "In group work, it is crucial to",
+    after:
+      "so that everyone knows their responsibilities.",
+    answers: [
+      "agree on rules"
+    ],
+    key:
+      "agree on rules",
+    explanation:
+      "После to используется начальная форма: to agree on rules."
+  },
+
+  {
+    number: 34,
+    before:
+      "Long-term stress at work can lead to",
+    after:
+      ", which requires immediate attention.",
+    answers: [
+      "physical and emotional exhaustion"
+    ],
+    key:
+      "physical and emotional exhaustion",
+    explanation:
+      "После lead to здесь используется существительное exhaustion с определениями."
+  },
+
+  {
+    number: 35,
+    before:
+      "A good manager should",
+    after:
+      "to employees who are struggling with urgent tasks.",
+    answers: [
+      "offer support"
+    ],
+    key:
+      "offer support",
+    explanation:
+      "После should используется начальная форма глагола: should offer support."
+  },
+
+  {
+    number: 36,
+    before:
+      "To understand the root of the problem, the specialist needs to",
+    after:
+      "about the client’s daily routine.",
+    answers: [
+      "collect information"
+    ],
+    key:
+      "collect information",
+    explanation:
+      "Устойчивое сочетание: collect information about something."
+  },
+
+  {
+    number: 37,
+    before:
+      "Active listening means you should",
+    after:
+      "and focus on the speaker’s feelings.",
+    answers: [
+      "listen without interrupting"
+    ],
+    key:
+      "listen without interrupting",
+    explanation:
+      "После should используется listen; после without — форма interrupting."
+  },
+
+  {
+    number: 38,
+    before:
+      "University psychologists help first-year students learn how to",
+    after:
+      "effectively.",
+    answers: [
+      "manage their workload",
+      "manage their own workload",
+      "manage their workloads",
+      "manage their own workloads"
+    ],
+    key:
+      "manage their workload",
+    explanation:
+      "One’s заменяется на their, поскольку речь идёт о first-year students."
+  }
+];
+
+/* ===================================================
+   ОБЩИЕ ПЕРЕМЕННЫЕ
+   =================================================== */
+
+const testContent = document.getElementById("test-content");
+const testForm = document.getElementById("test-form");
+const progress = document.getElementById("progress");
+const message = document.getElementById("message");
+const result = document.getElementById("result");
+const studentName = document.getElementById("student-name");
+const studentBlock = document.getElementById("student-block");
+const checkButton = document.getElementById("check-button");
+
+const choiceQuestions = sections.flatMap(section => section.questions);
+const totalQuestions = choiceQuestions.length + gapQuestions.length;
+
+let submitted = false;
+
+/* ===================================================
+   ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
+   =================================================== */
+
+function createElement(tag, className, text) {
+  const element = document.createElement(tag);
+
+  if (className) {
+    element.className = className;
+  }
+
+  if (text !== undefined) {
+    element.textContent = text;
+  }
+
+  return element;
+}
+
+function shuffledCopy(array) {
+  const copy = [...array];
+
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+
+  return copy;
+}
+
+function normalizeAnswer(value) {
+  return value
+    .toLowerCase()
+    .trim()
+    .replace(/[’‘`]/g, "'")
+    .replace(/\s+/g, " ")
+    .replace(/[.!?]+$/g, "")
+    .trim();
+}
+
+function getChoiceAnswer(index) {
+  const selected = testForm.querySelector(
+    `input[name="choice-${index}"]:checked`
+  );
+
+  return selected ? selected.value : null;
+}
+
+function getGapAnswer(index) {
+  const input = document.getElementById(`gap-input-${index}`);
+  return input ? input.value.trim() : "";
+}
+
+function updateProgress() {
+  let answered = 0;
+
+  for (let i = 0; i < choiceQuestions.length; i++) {
+    if (getChoiceAnswer(i) !== null) {
+      answered++;
+    }
+  }
+
+  for (let i = 0; i < gapQuestions.length; i++) {
+    if (getGapAnswer(i) !== "") {
+      answered++;
+    }
+  }
+
+  progress.textContent =
+    `Выполнено: ${answered} из ${totalQuestions}`;
+}
+
+function getGrade(score) {
+  if (score >= 34) {
+    return "«отлично»";
+  }
+
+  if (score >= 28) {
+    return "«хорошо»";
+  }
+
+  if (score >= 23) {
+    return "«удовлетворительно»";
+  }
+
+  return "«неудовлетворительно»";
+}
+
+/* ===================================================
+   СОЗДАНИЕ ЗАДАНИЙ 1–30
+   =================================================== */
+
+function renderChoiceSections() {
+  let questionIndex = 0;
+
+  sections.forEach(section => {
+    const part = createElement("section", "part");
+
+    part.appendChild(
+      createElement("h2", "", section.title)
+    );
+
+    part.appendChild(
+      createElement("p", "", section.description)
+    );
+
+    if (section.passage) {
+      const passage = createElement("div", "case-text");
+
+      passage.appendChild(
+        createElement("h3", "", "Anna's situation")
+      );
+
+      section.passage.forEach(paragraph => {
+        passage.appendChild(
+          createElement("p", "", paragraph)
+        );
+      });
+
+      part.appendChild(passage);
+    }
+
+    section.questions.forEach(question => {
+      const currentIndex = questionIndex;
+
+      const fieldset = createElement("fieldset");
+      fieldset.id = `choice-field-${currentIndex}`;
+
+      fieldset.appendChild(
+        createElement("legend", "", question.question)
+      );
+
+      const options = shuffledCopy(question.options);
+
+      options.forEach((option, optionIndex) => {
+        const label = createElement("label", "option");
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = `choice-${currentIndex}`;
+        radio.value = option;
+
+        const letter = String.fromCharCode(65 + optionIndex);
+
+        const text = createElement(
+          "span",
+          "",
+          `${letter}. ${option}`
+        );
+
+        label.appendChild(radio);
+        label.appendChild(text);
+        fieldset.appendChild(label);
+      });
+
+      const feedback = createElement("div", "feedback");
+      feedback.id = `choice-feedback-${currentIndex}`;
+
+      fieldset.appendChild(feedback);
+      part.appendChild(fieldset);
+
+      questionIndex++;
+    });
+
+    testContent.appendChild(part);
+  });
+}
+
+/* ===================================================
+   СОЗДАНИЕ ЗАДАНИЙ 31–38
+   =================================================== */
+
+function renderGapSection() {
+  const part = createElement("section", "part");
+
+  part.appendChild(
+    createElement(
+      "h2",
+      "",
+      "Part 6. Complete the sentences"
+    )
+  );
+
+  part.appendChild(
+    createElement(
+      "p",
+      "",
+      "Вставьте подходящие словосочетания из списка в предложения. Обратите внимание на грамматическую форму. Каждое словосочетание используется один раз."
+    )
+  );
+
+  const bank = createElement("div", "word-bank");
+
+  bank.appendChild(
+    createElement("h3", "", "Word Bank")
+  );
+
+  const list = document.createElement("ul");
+
+  wordBank.forEach(expression => {
+    list.appendChild(
+      createElement("li", "", expression)
+    );
+  });
+
+  bank.appendChild(list);
+  part.appendChild(bank);
+
+  gapQuestions.forEach((question, index) => {
+    const fieldset = createElement("fieldset");
+    fieldset.id = `gap-field-${index}`;
+
+    fieldset.appendChild(
+      createElement("legend", "", `Задание ${question.number}`)
+    );
+
+    const sentence = createElement("p", "sentence");
+
+    sentence.textContent =
+      `${question.before} _______________ ${question.after}`;
+
+    fieldset.appendChild(sentence);
+
+    const label = createElement(
+      "label",
+      "answer-label",
+      "Ваш ответ:"
+    );
+
+    label.htmlFor = `gap-input-${index}`;
+    fieldset.appendChild(label);
+
+    const input = document.createElement("input");
+    input.type = "text";
+    input.id = `gap-input-${index}`;
+    input.className = "gap-input";
+    input.autocomplete = "off";
+    input.setAttribute(
+      "aria-label",
+      `Ответ на задание ${question.number}`
+    );
+    input.placeholder = "Введите словосочетание";
+
+    fieldset.appendChild(input);
+
+    const feedback = createElement("div", "feedback");
+    feedback.id = `gap-feedback-${index}`;
+
+    fieldset.appendChild(feedback);
+    part.appendChild(fieldset);
+  });
+
+  testContent.appendChild(part);
+}
+
+function renderTest() {
+  testContent.innerHTML = "";
+  renderChoiceSections();
+  renderGapSection();
+}
+
+/* ===================================================
+   ПРОВЕРКА ЗАПОЛНЕНИЯ
+   =================================================== */
+
+function findUnanswered() {
+  const unanswered = [];
+
+  for (let i = 0; i < choiceQuestions.length; i++) {
+    const fieldset = document.getElementById(`choice-field-${i}`);
+
+    fieldset.classList.remove("missing");
+
+    if (getChoiceAnswer(i) === null) {
+      fieldset.classList.add("missing");
+      unanswered.push({
+        fieldset,
+        input: fieldset.querySelector("input")
+      });
+    }
+  }
+
+  for (let i = 0; i < gapQuestions.length; i++) {
+    const fieldset = document.getElementById(`gap-field-${i}`);
+    const input = document.getElementById(`gap-input-${i}`);
+
+    fieldset.classList.remove("missing");
+
+    if (getGapAnswer(i) === "") {
+      fieldset.classList.add("missing");
+      unanswered.push({
+        fieldset,
+        input
+      });
+    }
+  }
+
+  return unanswered;
+}
+
+/* ===================================================
+   ПРОВЕРКА ОТВЕТОВ
+   =================================================== */
+
+function checkChoiceQuestions() {
+  let score = 0;
+
+  choiceQuestions.forEach((question, index) => {
+    const selectedAnswer = getChoiceAnswer(index);
+    const isCorrect = selectedAnswer === question.correct;
+
+    if (isCorrect) {
+      score++;
+    }
+
+    const fieldset = document.getElementById(`choice-field-${index}`);
+    const feedback = document.getElementById(
+      `choice-feedback-${index}`
+    );
+
+    const labels = fieldset.querySelectorAll(".option");
+    const radios = fieldset.querySelectorAll('input[type="radio"]');
+
+    fieldset.classList.remove("correct", "incorrect", "missing");
+    fieldset.classList.add(isCorrect ? "correct" : "incorrect");
+
+    labels.forEach(label => {
+      const radio = label.querySelector("input");
+
+      label.classList.remove("answer-correct", "answer-wrong");
+
+      if (radio.value === question.correct) {
+        label.classList.add("answer-correct");
+      }
+
+      if (!isCorrect && radio.checked) {
+        label.classList.add("answer-wrong");
+      }
+    });
+
+    feedback.className =
+      `feedback visible ${isCorrect ? "good" : "bad"}`;
+
+    feedback.textContent = isCorrect
+      ? `✓ Верно. ${question.explanation}`
+      : `✗ Неверно. Правильный ответ: ${question.correct} ${question.explanation}`;
+
+    radios.forEach(radio => {
+      radio.disabled = true;
+    });
+  });
+
+  return score;
+}
+
+function checkGapQuestions() {
+  let score = 0;
+
+  gapQuestions.forEach((question, index) => {
+    const input = document.getElementById(`gap-input-${index}`);
+    const fieldset = document.getElementById(`gap-field-${index}`);
+    const feedback = document.getElementById(`gap-feedback-${index}`);
+
+    const enteredAnswer = normalizeAnswer(input.value);
+
+    const acceptedAnswers = question.answers.map(answer =>
+      normalizeAnswer(answer)
+    );
+
+    const isCorrect = acceptedAnswers.includes(enteredAnswer);
+
+    if (isCorrect) {
+      score++;
+    }
+
+    fieldset.classList.remove("correct", "incorrect", "missing");
+    fieldset.classList.add(isCorrect ? "correct" : "incorrect");
+
+    feedback.className =
+      `feedback visible ${isCorrect ? "good" : "bad"}`;
+
+    feedback.textContent = isCorrect
+      ? `✓ Верно. ${question.explanation}`
+      : `✗ Неверно. Правильный ответ: ${question.key}. ${question.explanation}`;
+
+    input.disabled = true;
+  });
+
+  return score;
+}
+
+function showResult(name, choiceScore, gapScore) {
+  const score = choiceScore + gapScore;
+  const percentage = Math.round((score / totalQuestions) * 100);
+
+  result.innerHTML = "";
+
+  result.appendChild(
+    createElement("h2", "", "Результат контрольной работы")
+  );
+
+  result.appendChild(
+    createElement("p", "", `Студент: ${name}`)
+  );
+
+  result.appendChild(
+    createElement(
+      "p",
+      "",
+      `Общий результат: ${score} из ${totalQuestions} баллов (${percentage}%).`
+    )
+  );
+
+  result.appendChild(
+    createElement(
+      "p",
+      "",
+      `Задания 1–30: ${choiceScore} из ${choiceQuestions.length}.`
+    )
+  );
+
+  result.appendChild(
+    createElement(
+      "p",
+      "",
+      `Задания 31–38: ${gapScore} из ${gapQuestions.length}.`
+    )
+  );
+
+  result.appendChild(
+    createElement(
+      "p",
+      "",
+      `Оценка по рекомендуемой шкале: ${getGrade(score)}.`
+    )
+  );
+
+  result.appendChild(
+    createElement(
+      "p",
+      "",
+      "Прокрутите страницу вверх, чтобы посмотреть ответы и пояснения."
+    )
+  );
+
+  result.classList.add("visible");
+
+  result.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+
+  result.focus({ preventScroll: true });
+}
+
+function checkTest() {
+  if (submitted) {
+    return;
+  }
+
+  const name = studentName.value.trim();
+
+  studentBlock.classList.remove("missing");
+
+  if (!name) {
+    studentBlock.classList.add("missing");
+
+    message.textContent =
+      "Сначала укажите имя и фамилию студента.";
+
+    studentBlock.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+
+    studentName.focus({ preventScroll: true });
+    return;
+  }
+
+  const unanswered = findUnanswered();
+
+  if (unanswered.length > 0) {
+    message.textContent =
+      `Ответьте на все задания. Осталось без ответа: ${unanswered.length}.`;
+
+    unanswered[0].fieldset.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+
+    if (unanswered[0].input) {
+      unanswered[0].input.focus({ preventScroll: true });
+    }
+
+    return;
+  }
+
+  message.textContent = "";
+
+  const choiceScore = checkChoiceQuestions();
+  const gapScore = checkGapQuestions();
+
+  submitted = true;
+  studentName.disabled = true;
+  checkButton.disabled = true;
+
+  showResult(name, choiceScore, gapScore);
+}
+
+/* ===================================================
+   СОБЫТИЯ
+   =================================================== */
+
+testForm.addEventListener("input", event => {
+  if (event.target === studentName) {
+    studentBlock.classList.remove("missing");
+  }
+
+  const fieldset = event.target.closest("fieldset");
+
+  if (fieldset) {
+    fieldset.classList.remove("missing");
+  }
+
+  message.textContent = "";
+  updateProgress();
+});
+
+testForm.addEventListener("change", event => {
+  const fieldset = event.target.closest("fieldset");
+
+  if (fieldset) {
+    fieldset.classList.remove("missing");
+  }
+
+  message.textContent = "";
+  updateProgress();
+});
+
+testForm.addEventListener("submit", event => {
+  event.preventDefault();
+  checkTest();
+});
+
+document.getElementById("reset-button").addEventListener("click", () => {
+  testForm.reset();
+
+  submitted = false;
+  studentName.disabled = false;
+  checkButton.disabled = false;
+
+  studentBlock.classList.remove("missing");
+
+  result.innerHTML = "";
+  result.classList.remove("visible");
+
+  message.textContent = "";
+
+  renderTest();
+  updateProgress();
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+});
+
+document.getElementById("print-button").addEventListener("click", () => {
+  window.print();
+});
+
+/* ===================================================
+   ЗАПУСК
+   =================================================== */
+
+renderTest();
+updateProgress();
+
+</script>
+
+</body>
+</html>
